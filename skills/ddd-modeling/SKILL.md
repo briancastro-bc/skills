@@ -1,10 +1,10 @@
 ---
 name: ddd-modeling
 description: "Trigger: DDD, domain-driven design, core domain, bounded context, aggregate, value object, domain event, hexagonal. Model from the domain core and keep DDD consistent as it evolves, in any language."
-license: Apache-2.0
+license: MIT
 metadata:
   author: "briancastro-bc"
-  version: "1.1"
+  version: "1.2"
 ---
 
 # DDD Modeling
