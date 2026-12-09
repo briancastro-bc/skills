@@ -1,10 +1,10 @@
 ---
 name: content-creator-script-writer
-description: "Trigger: reel, TikTok, Shorts, short video, script, guion, video idea, random fact, dato curioso, edit plan, subtitles, CapCut, DaVinci. Write scene-by-scene scripts for short, fast-paced random-fact videos told to camera, with oversized accent keywords, keyword and cut sound effects, motion graphics, liquid glass, and a shooting and editing plan. Use it whenever the user wants a short-form social video, even without saying \"script\" (\"I want a video about X\", \"let's do a reel on Y for tomorrow\", \"how do I edit this\")."
+description: "Trigger: reel, TikTok, Shorts, short video, script, guion, video idea, random fact, dato curioso, voice-over, shooting plan. Write scene-by-scene scripts for short, fast-paced random-fact videos told to camera, with oversized accent keywords, keyword and cut sound effects, motion graphics, liquid glass, and a shooting plan; hands the recorded video off to content-creator-video-editor for editing. Use it whenever the user wants to plan or write a short-form social video, even without saying \"script\" (\"I want a video about X\", \"let's do a reel on Y for tomorrow\")."
 license: MIT
 metadata:
   author: "briancastro-bc"
-  version: "2.0"
+  version: "2.1"
 ---
 
 # Content Creator Script Writer
@@ -25,8 +25,8 @@ These instructions are in English, but **every deliverable follows the user's la
 - **Keywords are 2–2.5× the normal subtitle size**, in a distinguishable accent color, readable at a glance. Max 1–2 per sentence: if everything stands out, nothing does.
 - **Sound everything that moves**: every keyword, impact cut, transition, zoom on a cut, icon and motion graphic gets a matching SFX. At 2–3 key moments, add a voice effect to the creator's own voice on the keyword. All of it goes in the SFX cue sheet.
 - **Show icons** whenever an app, brand, action, object or emotion is named: friendly, eye-catching, with their own SFX.
-- **Friendly, warm accents, not harsh neon.** Use the palette in `references/visual-style.md`; glow is optional, attention is not.
-- Read `references/visual-style.md` before designing any scene.
+- **Friendly, warm accents, not harsh neon.** Use the style's palette; glow is optional, attention is not.
+- **Read the style before designing any scene.** The full visual and sound style lives in the `content-creator-video-editor` skill, preset `references/presets/random-facts.md`. If that skill is installed, read that file; if not, use `references/style-summary.md` and recommend installing the editor for the full specs.
 
 ## Workflow
 
@@ -60,19 +60,19 @@ Base structure for a 30–45 s random-fact video:
 
 For each scene define:
 
-- **Shot**: framing and camera position (see "Shots" in `references/visual-style.md`), adapted to the creator's real space. In mixed B-roll scenes, say which image, map or clip takes the frame and whether the creator stays in a corner or disappears.
+- **Shot**: framing and camera position (see "Shots" in the style), adapted to the creator's real space. In mixed B-roll scenes, say which image, map or clip takes the frame and whether the creator stays in a corner or disappears.
 - **Voice-over**: the exact text.
 - **Zoom**: the scene's zoom moves, with or without a cut (punch-in, slow push-in, punch-out, reveal, whip zoom).
 - **Subtitles**: one word at a time; stacked pairs where a keyword appears; each keyword with its size (2–2.5×), color, font and treatment (behind the silhouette, 3D, typewriter, curved, pop, full-screen card…). Alternate 2–3 treatments per video and save the most striking one for the hook and the close.
 - **Icons**: which apps, brands, actions or emotes appear, on which word, and where.
 - **Visual reference / B-roll**: what is seen besides the creator, when it comes in and in which layout.
-- **Motion graphics**: one strong piece per scene from the catalog in `references/visual-style.md`, synced to what is being said. When a piece needs the full frame and the context allows it, play it on a **drop-down panel** that comes down over the creator and lifts again to reveal their full silhouette.
+- **Motion graphics**: one strong piece per scene from the style's motion graphics catalog, synced to what is being said. When a piece needs the full frame and the context allows it, play it on a **drop-down panel** that comes down over the creator and lifts again to reveal their full silhouette.
 - **Sound**: music, keyword SFX, cut SFX, transition and motion graphic SFX, voice effects and silences. A well-placed silence before an impact word weighs more than any effect.
 - **Transition** to the next scene, with its SFX.
 
 ### 5. Build the SFX cue sheet
 
-List every sound event in time order: keywords (SFX matching their treatment), impact-word cuts, transitions, zooms on a cut, icons, motion graphics (entry, key moments, exit, drop-down panel) and voice effects (mapping tables in `references/visual-style.md`, "Sound design"). Include the timestamp, the word or event, the SFX, the level and the visual that goes with it. A visual event without a row in the cue sheet is a mistake, unless it is a planned silence.
+List every sound event in time order: keywords (SFX matching their treatment), impact-word cuts, transitions, zooms on a cut, icons, motion graphics (entry, key moments, exit, drop-down panel) and voice effects (mapping tables in the style, "Sound design"). Include the timestamp, the word or event, the SFX, the level and the visual that goes with it. A visual event without a row in the cue sheet is a mistake, unless it is a planned silence.
 
 ### 6. Ask for missing resources
 
@@ -85,15 +85,14 @@ List every sound event in time order: keywords (SFX matching their treatment), i
 
 Deliver an editable document (a Docs-type document if the session offers one) with the structure of `references/delivery-template.md`, written in the user's language. The voice-over goes **alone** in its own section to read while recording. End with 1–2 lines in chat without repeating the document.
 
-If the user asks for rendered motion graphics (not just specified), read `references/editing-tools.md`: it explains how to produce them with Remotion and export them with transparency for CapCut or DaVinci.
+Editing is the next step, not part of this skill. When the user has recorded the video, or asks how to edit it, render it or produce the motion graphics, hand off to `content-creator-video-editor` with this package: it reads the script marks (`**keyword**`, `⟂`, `[vfx: …]`, stacked pairs, the SFX cue sheet), edits or renders the footage, and builds the motion graphics with Remotion. If it is not installed, give the editing guide in general terms and recommend installing it.
 
 ## References
 
-- `references/visual-style.md`: subtitle and keyword specs (one word at a time, stacked pairs), palette, fonts, safe zones, zooms, shots, icons, drop-down panel, motion graphics catalog and sound design (keyword, cut, transition and motion SFX, voice effects). Read it always before designing scenes.
+- `content-creator-video-editor` → `references/presets/random-facts.md` (separate skill): the full style guide: subtitle and keyword specs, palette, fonts, safe zones, zooms, shots, icons, drop-down panel, motion graphics catalog and sound design. Read it before designing scenes when the skill is installed.
+- `references/style-summary.md`: the essentials of that style, for when the editor skill is not installed.
 - `references/delivery-template.md`: exact structure of the delivered document.
-- `references/editing-tools.md`: how to execute each element in CapCut Pro, DaVinci Resolve and Remotion. Read it when the user asks how to edit or wants detailed editing instructions.
 
 ## Assets
 
-- `assets/images/video-edition-1.jpg` … `video-edition-4.jpg`: contact sheets (one frame per second) of the 4 reference videos. Look at them when unsure how a treatment looks.
-- `assets/fonts/`: the creator's fonts (Poppins, Copse, Bebas Neue, Inter, Montserrat), all under the SIL Open Font License. Use these before suggesting any other font.
+The creator's fonts (Poppins, Copse, Bebas Neue, Inter, Montserrat) and the contact sheets of the 4 reference videos now live in `content-creator-video-editor/assets/`. Name the fonts in the script; the editor uses the files.

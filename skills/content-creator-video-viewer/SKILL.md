@@ -40,6 +40,7 @@ These instructions are in English, but **every deliverable follows the user's la
 | "Why did this go viral?" / "analyse this" | Full reverse engineering (steps 1–5). Offer concepts at the end. |
 | "Make me videos like this" / ideas | Full flow (steps 1–7). |
 | Several reference videos | Analyse each one, then synthesize the pattern: what they all share is the format, and what differs is where the user has room to move. |
+| The user wants to edit their footage like the reference, and the `content-creator-video-editor` skill is available | Hand it the replication recipe (edit rules, text rules, sound rules, effects, SFX cue sheet) to plan and render the edit. |
 | A concept is a fact or curiosity told to camera and the `content-creator-script-writer` skill is available | Hand the chosen concept off to it for the final script, passing along the mechanics to keep. |
 
 Defaults when the user does not say: platform TikTok + Reels + Shorts (9:16, 1080×1920), duration close to the reference, edit in CapCut, the user records alone with a phone.

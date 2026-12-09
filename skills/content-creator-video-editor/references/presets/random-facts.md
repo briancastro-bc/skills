@@ -1,4 +1,7 @@
-# Creator Visual Style
+# Preset: random facts (default)
+
+**For**: random and curious facts told to camera in short, fast videos (the creator's own format, and the default preset).
+**Caption preset key**: `random-facts` (word mode, Poppins ExtraBold, keywords in Bebas Neue at 2.3× in amber, pop). The full mapping to `edit.json` is at the end of this file.
 
 Style guide built from the 4 reference videos the creator chose (Diego NXT and Creator Club style; contact sheets in `assets/images/`, one frame per second of each video), adapted to the creator's own format: **random facts in short, fast videos**. If the creator shares more references or corrects something, update this file: it is their style guide.
 
@@ -266,3 +269,25 @@ When a cut lands on an impact word (`⟂`), the cut carries a sound. Choose by t
 | Glitch / technology | Digital glitch burst | Glitch with chromatic aberration |
 
 Rules: max one cut SFX every 4–5 s so they keep their weight; a 0.2–0.5 s silence (music ducked) before the impact word makes the hit stronger; never stack a keyword SFX and a cut SFX on the same frame: let the keyword SFX lead and the cut SFX land on the cut.
+
+## Automation mapping (edit.json)
+
+How each element of this style maps to the render (`automation.md`), and what stays manual:
+
+| Style element | In edit.json | Notes |
+| --- | --- | --- |
+| One word at a time, white Poppins ExtraBold | `preset: "random-facts"` | Default caption style |
+| Keyword 2–2.5×, accent, font change | `captions.keywords` `{"w", "treatment": "pop"}` | Default scale 2.3; `color` per keyword (coral for numbers); `font: "Copse"` for elegant words, `font: "Poppins Black"` for action words |
+| Stacked pair `de / **3.000**` | `captions.pairs: [[i, j]]` | Top word stays above the keyword |
+| Typewriter | keyword `treatment: "type"` | Add typing SFX per letter group + ding |
+| Big title / number | keyword `treatment: "slam"` with `text`, or a Remotion counter overlay | Counter ticks + ding as SFX |
+| Full-screen card | `effects` `flash` with `color: "black"`, `opacity: 1` + a title overlay PNG/Remotion, or a Remotion card | Cut the music under it (music ducks with silence) |
+| Behind the silhouette, 3D spin, curved ring | Remotion piece or manual step in CapCut | Needs person cut-out / 3D: flag in "Manual steps" |
+| Punch-in / punch-out / push-in / reveal | segment `zoom` / `zoom_to` | Alternate levels on every cut |
+| Impact cut `⟂` | `effects` `zoom`, `flash` (white or `invert`), or `shake` on the word + `sfx` | Max one every 4–5 s |
+| Icons | `overlays` with `anim: "pop"`, `w` 0.17–0.3 | Never over the face; SFX on the same word |
+| Drop-down panel | `overlays` with `anim: "drop"` (panel PNG or Remotion piece) | Whoosh down + thud, reverse whoosh on lift |
+| Mixed B-roll | `overlays` with `full: true` | Voice continues underneath |
+| Liquid glass panels | Remotion (see `remotion.md`, section 7) | — |
+| Voice effects `[vfx: …]` | Manual in CapCut / DaVinci | List them in "Manual steps" |
+| Music −20 dB, voice −14 LUFS | `music.gain_db: -20`, `output.lufs: -14` | Ducking on by default |

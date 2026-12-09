@@ -1,11 +1,12 @@
-# Executing the Style in Each Tool
+# Editing by hand: CapCut and DaVinci Resolve
 
-The creator has CapCut Pro and DaVinci Resolve. Recommended split:
+How to execute each element of the edit plan manually, when the user edits themselves or for the steps the automation cannot do. The examples follow the `random-facts` preset; for other presets, use the same techniques with that preset's values (fonts, sizes, colors, caption mode). Recommended split of tools:
 
 | Task | Tool | Why |
 | --- | --- | --- |
 | Fast cuts, auto subtitles, keywords and SFX | CapCut Pro | Fastest for daily work: transcribes, lets you style words and save presets, and has a built-in SFX library |
 | Color, voice cleanup and more polished videos | DaVinci Resolve | Better color (Color), audio (Fairlight) and compositing (Fusion) |
+| Automatic edit of talking-head footage | The skill's scripts (`automation.md`) | Cuts, captions, zooms, effects, SFX and loudness in one render; the `.srt` and pieces can still be finished in CapCut |
 | Custom, repeatable motion graphics | Remotion (code, Claude can generate it) | Pieces come out identical to the style guide and are reused by changing only the text |
 
 Install the fonts from `assets/fonts/` (Poppins, Copse, Bebas Neue, Inter) on the editing computer before starting; both CapCut desktop and DaVinci read system fonts.
@@ -56,7 +57,7 @@ Install the fonts from `assets/fonts/` (Poppins, Copse, Bebas Neue, Inter) on th
 
 For counters, glass cards, timelines, maps, animated lists, drop-down panels, stacked keyword pairs and keyword animations that must always look the same. Claude can write the components from the script.
 
-- One composition per piece, 1080 × 1920 at 30 fps, with the values from `visual-style.md` as constants (colors, keyword scale 2–2.5×, radii, blur, fonts loaded from `assets/fonts/`).
+- One composition per piece, 1080 × 1920 at 30 fps, with the values from the preset as constants (see `remotion.md`) (colors, keyword scale 2–2.5×, radii, blur, fonts loaded from `assets/fonts/`).
 - Export with transparency (ProRes 4444 in `.mov`, or WebM VP9 with alpha) and place it over the video in CapCut or DaVinci.
 - Each piece's text comes from the script (numbers, names, list items), so only the content changes between videos.
 - Requires Node.js on the creator's computer, or a session with internet access to install the packages.
