@@ -10,6 +10,7 @@ Colección de **skills** (habilidades) para agentes de inteligencia artificial c
 | [`ddd-modeling`](skills/ddd-modeling/SKILL.md) | Modela desde el núcleo del dominio (bounded contexts, agregados, value objects, eventos, casos de uso) y vigila que el modelo DDD no se degrade con el tiempo, en cualquier lenguaje. | DDD, dominio, bounded context, agregado, arquitectura hexagonal |
 | [`adr-definition`](skills/adr-definition/SKILL.md) | Redacta, revisa, reemplaza e indexa Architecture Decision Records siguiendo el proceso de ADR de AWS, sin inventar justificaciones. | ADR, decisión de arquitectura, trade-offs, registro de decisiones |
 | [`content-creator-script-writer`](skills/content-creator-script-writer/SKILL.md) | Escribe guiones por escenas para videos cortos de datos curiosos (Reels, TikTok, Shorts): subtítulos de una palabra con palabras clave grandes, efectos de sonido, íconos, motion graphics, plan de grabación y guía de edición para CapCut y DaVinci Resolve. | Un reel, TikTok, short, guion, dato curioso, edición de video |
+| [`content-creator-video-viewer`](skills/content-creator-video-viewer/SKILL.md) | Hace ingeniería inversa de videos cortos (desde un enlace o archivo): gancho, estructura, ritmo de cortes, efectos, texto en pantalla y diseño de sonido, con evidencia por timestamp. Luego crea conceptos y guiones nuevos y originales con potencial viral. Incluye scripts (ffmpeg, Whisper, librosa) para que cualquier agente pueda "ver" el video. | Un video de referencia, un enlace de TikTok/Reels/Shorts, por qué se hizo viral, cómo replicar un efecto o una transición, ideas "como este video" |
 
 ### Flujo sugerido para proyectos de software
 
@@ -46,6 +47,7 @@ No hace falta invocarlas: el agente lee la descripción de cada skill y la carga
 - *"Modela el contexto de pagos con DDD en TypeScript"* → `ddd-modeling`
 - *"Documenta por qué elegimos PostgreSQL en lugar de MongoDB"* → `adr-definition`
 - *"Hagamos un reel sobre por qué los flamencos son rosados"* → `content-creator-script-writer`
+- *"Mira este TikTok y dime por qué se hizo viral; quiero hacer algo parecido para mi canal de cocina"* → `content-creator-video-viewer`
 
 Si tu agente lo permite, también puedes pedirla por su nombre (en Claude Code, `/nombre-de-la-skill`).
 
