@@ -10,7 +10,7 @@ Colección de **skills** (habilidades) para agentes de inteligencia artificial c
 | [`ddd-modeling`](skills/ddd-modeling/SKILL.md) | Modela desde el núcleo del dominio (bounded contexts, agregados, value objects, eventos, casos de uso) y vigila que el modelo DDD no se degrade con el tiempo, en cualquier lenguaje. | DDD, dominio, bounded context, agregado, arquitectura hexagonal |
 | [`adr-definition`](skills/adr-definition/SKILL.md) | Redacta, revisa, reemplaza e indexa Architecture Decision Records siguiendo el proceso de ADR de AWS, sin inventar justificaciones. | ADR, decisión de arquitectura, trade-offs, registro de decisiones |
 | [`content-creator-script-writer`](skills/content-creator-script-writer/SKILL.md) | Escribe guiones por escenas para videos cortos de datos curiosos (Reels, TikTok, Shorts): voz en off, palabras clave marcadas, efectos de sonido, íconos, motion graphics y plan de grabación. Cuando el video está grabado, pasa la edición a `content-creator-video-editor`. | Un reel, TikTok, short, guion, dato curioso, idea de video |
-| [`content-creator-video-editor`](skills/content-creator-video-editor/SKILL.md) | Edita videos cortos con acabado profesional para cualquier nicho (datos curiosos por defecto, educativo/tech, storytelling/vlog, producto/UGC, entretenimiento/podcast): jump cuts, zooms, subtítulos palabra a palabra con palabras clave resaltadas, efectos, transiciones, íconos, música y SFX. Renderiza tu metraje automáticamente con ffmpeg, crea motion graphics con Remotion y da recetas paso a paso para CapCut y DaVinci Resolve. | Editar un video, subtítulos, zooms, transiciones, efectos de sonido, "que quede profesional", CapCut, DaVinci, Remotion |
+| [`content-creator-video-editor`](skills/content-creator-video-editor/SKILL.md) | Edita videos cortos con acabado profesional para cualquier nicho (general, educativo/tech, storytelling/vlog, producto/UGC, entretenimiento/podcast, datos curiosos) con las referencias de tu proyecto (fuentes, colores, SFX, música, referencias visuales): jump cuts, zooms con intención, transiciones, efectos, corrección de color e iluminación, subtítulos palabra a palabra con palabras clave resaltadas, íconos, música y SFX. No trae fuentes ni estilos propios: los toma de tu flujo de trabajo. Renderiza tu metraje automáticamente con ffmpeg, crea motion graphics con Remotion y da recetas paso a paso para CapCut y DaVinci Resolve. | Editar un video, subtítulos, zooms, transiciones, efectos visuales, color, iluminación, efectos de sonido, "usa estas referencias", "que quede profesional", CapCut, DaVinci, Remotion |
 | [`content-creator-video-viewer`](skills/content-creator-video-viewer/SKILL.md) | Hace ingeniería inversa de videos cortos (desde un enlace o archivo): gancho, estructura, ritmo de cortes, efectos, texto en pantalla y diseño de sonido, con evidencia por timestamp. Luego crea conceptos y guiones nuevos y originales con potencial viral. Incluye scripts (ffmpeg, Whisper, librosa) para que cualquier agente pueda "ver" el video. | Un video de referencia, un enlace de TikTok/Reels/Shorts, por qué se hizo viral, cómo replicar un efecto o una transición, ideas "como este video" |
 
 ### Flujo sugerido para proyectos de software
@@ -48,7 +48,7 @@ No hace falta invocarlas: el agente lee la descripción de cada skill y la carga
 - *"Modela el contexto de pagos con DDD en TypeScript"* → `ddd-modeling`
 - *"Documenta por qué elegimos PostgreSQL en lugar de MongoDB"* → `adr-definition`
 - *"Hagamos un reel sobre por qué los flamencos son rosados"* → `content-creator-script-writer`
-- *"Ya grabé el video del dato de los flamencos (está en raw/toma1.mp4), edítalo con subtítulos y zooms"* → `content-creator-video-editor`
+- *"Ya grabé el video del dato de los flamencos (está en raw/toma1.mp4) y las fuentes y referencias están en refs/, edítalo con subtítulos y zooms"* → `content-creator-video-editor`
 - *"Mira este TikTok y dime por qué se hizo viral; quiero hacer algo parecido para mi canal de cocina"* → `content-creator-video-viewer`
 
 Si tu agente lo permite, también puedes pedirla por su nombre (en Claude Code, `/nombre-de-la-skill`).
@@ -70,7 +70,7 @@ skills/
 └── <nombre-de-la-skill>/
     ├── SKILL.md       # Instrucciones principales, disparadores y reglas
     ├── references/    # Guías detalladas que el agente lee cuando las necesita
-    └── assets/        # Plantillas, ejemplos, imágenes de referencia y fuentes
+    └── assets/        # Plantillas y ejemplos (opcional)
 ```
 
 Cada `SKILL.md` empieza con un encabezado YAML (`name`, `description` con los disparadores, `license` y `metadata` con autor y versión).
